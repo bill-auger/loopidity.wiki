@@ -1,22 +1,24 @@
-## Keyboard shortcuts:
+Keyboard shortcuts
+-------------------
 
-| Key                | Action                                 |
-| ------------------ | -------------------------------------- |
-| SPACE:             | Toggle between armed and not dis-armed |
-| KP0:               | Go to the next scene                   |
-| KP_ENTER:          | Toggle scene mute                      |
-| RETURN:            | Toggle edit mode (not yet implemented) |
-| ESC:               | Delete last loop - (Undo)              |
-| Right SHIFT + ESC: | Delete current scene                   |
-| Right CTRL + ESC:  | Delete everything                      |
+| Action Name         | Default Key      | Action                              |
+| ------------------- | ---------------- | ----------------------------------- |
+| Arm Toggle          | SPACE            | Toggle between armed and dis-armed  |
+| Loop Toggle         | KP0              | Select next scene                   |
+| Mute Toggle         | KP_ENTER         | Toggle between scene muted/un-muted |
+| Edit Toggle         | RETURN           | Toggle edit mode active/inactive    |
+| Undo Trigger        | ESC              | Delete last recorded loop - (Undo)  |
+| Reset-Scene Trigger | Left SHIFT + ESC | Delete all loops in current scene   |
+| Reset-All Trigger   | Left CTRL + ESC  | Delete all loops in all scenes      |
 
 
-## Mouse buttons:
+Mouse buttons
+--------------
 
-| Button      | Action               |
-| ------------| -------------------- |
-| LEFT:       | Toggle loop mute     |
-| MIDDLE:     | Delete loop          |
-| RIGHT:      | UNUSED               |
-| WHEEL UP:   | Increase loop volume |
-| WHEEL DOWN: | Increase loop volume |
+| Action Name          | Default Button | Action                             |
+| -------------------- | -------------- | ---------------------------------- |
+| Mute Toggle          | LEFT           | Toggle between loop muted/un-muted |
+| Delete Trigger       | MIDDLE         | Delete loop                        |
+| (n/a)                | RIGHT          | (un-used)                          |
+| Loop-Vol-Inc Trigger | WHEEL UP       | Increase loop volume               |
+| Loop-Vol-Dec Trigger | WHEEL DOWN     | Decrease loop volume               |

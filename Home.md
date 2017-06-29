@@ -1,7 +1,9 @@
 
-The [[Getting-Started]] tutorial is a good way to become familiar with using Loopidity.
+The [[Getting Started]] tutorial is a good way to become familiar with using Loopidity.
 
-Refer to the [[Default-Controls-Cheat-Sheet]].
+There is a more rigorous explanation of the Loopidity work-flow in [[States and Flags]].
+
+Refer to the [[Default Controls Cheat Sheet]] regarding the various 'Triggers' and 'Toggles' that control Loopidity.
 
 The following are some frequently asked questions:
 
