@@ -20,7 +20,7 @@ Runtime Flags and Toggles
 * The _**Arm Flag**_ is controlled by the _**Loop Toggle**_ button and is represented by the _**Loop Cursor**_.
 * Refer to the [[Default Controls Cheat Sheet]] regarding the _**Triggers**_ and _**Toggles**_ mentioned here.
 
-The semantics of the _**Scene-Change Flag**_, and the behavior of the _**Scene Toggle**_, never changes, and is indicated by the position of the _**Scene Cursor**_. Whichever scene that the _**Scene Cursor**_ indicates, will become the next active scene, and indicated as such by the Active Scene Indicator, upon state transitions and scene rollovers.
+The semantics of the _**Scene-Change Flag**_, and the behavior of the _**Scene Toggle**_, never changes, and is indicated by the position of the _**Scene Cursor**_. Whichever scene that the _**Scene Cursor**_ indicates, will become the next active scene, and indicated as such by the _**Active Scene Indicator**_, upon state transitions and scene rollovers.
 
 The semantics of the _**Arm Flag**_, and the behavior of the _**Loop Toggle**_, depend on the state as described below.
 
@@ -32,7 +32,7 @@ The _**Idle State**_ is the special inactive state, which the program is in, onl
 
 #### Transition In:
 
-The _**Reset-All Trigger**_ can be used, as a shortcut immediately into the _**Idle State**_, with all of the implied destruction.
+The ordinary transition into the _**Idle State**_, is automatically, upon startup. From any other state, the _**Reset-All Trigger**_ can be used, as a shortcut immediately into the _**Idle State**_, with all of the implied destruction.
 
 #### Semantics:
 
@@ -46,21 +46,21 @@ The transition out of the _**Idle State**_, is always to the _**Initialization S
 State 1: The Initialization State
 ---------------------------------
 
-The _**Initialization State**_ is the special state, where there are no existing loops, but the sole base loop (or "pulse") for the active scene is recording.
+The _**Initialization State**_ is another special state, where there are no existing loops to play, but the sole base loop (or "pulse") for the active scene is recording.
 
 #### Transition In:
 
-With the exception of the one-time boot-strap transition from the _**Idle State**_, and the _**Reset-Scene Trigger**_, the only ordinary transition into the _**Initialization State**_ is from the _**Active State**_, upon a rollover where the _**Scene-Change Flag**_ is set to an empty scene. The _**Reset-Scene Trigger**_ can be used as a shortcut, immediately into the _**Initialization State**_, with all of the implied destruction.
+With the exception of the one-time boot-strap transition from the _**Idle State**_, and the destructive _**Undo Trigger**_ and _**Reset-Scene Trigger**_, the ordinary transition into the _**Initialization State**_ is from the _**Active State**_ automatically, upon a rollover where the _**Scene-Change Flag**_ is set to an empty scene. From any state other than the _**Idle State**_, the _**Reset-Scene Trigger**_ can be used as a shortcut, immediately into the _**Initialization State**_, with all of the implied destruction.
 
 Upon transition into the _**Initialization State**_, the beginning point of the base "pulse" loop is set.
 
 #### Semantics:
 
-In the _**Initialization State**_, the _**Arm Flag**_ has no semantics nor indicator; but the sole base loop is always "armed" to be saved, and this is indicated by the color of _**Loop Cursor**_. As in the _**Idle State**_, the _**Loop Toggle**_ acts only as a trigger in this special state, and is the only trigger out of it.
+In the _**Initialization State**_, the _**Arm Flag**_ has no semantics nor indicator; but the sole base loop is always "armed" to be saved implicitly; and this is indicated by the color of _**Loop Cursor**_. As in the _**Idle State**_, the _**Loop Toggle**_ acts only as a trigger in this special state, and is the only trigger out of it.
 
 #### Transition Out:
 
-The transition out of the _**Initialization State**_, is normallly to the _**Active State**_; but there exists a special implicit transition, immediately back into the _**Initialization State**_, upon a transition out, where the _**Scene-Change Flag**_ is set to another empty scene. There is a special case of the _**Undo Trigger**_ being activated, in the _**Initialization State**_, whereby the scene does not change, and no new loop is saved, but the beginning point of the base "pulse" loop is reset. That case is technically not an transition though, but a soft reset of the very same state.
+The transition out of the _**Initialization State**_, is normallly to the _**Active State**_; but there exists an automatic implicit transition, immediately back into the _**Initialization State**_, upon a transition out, where the _**Scene-Change Flag**_ is set to another empty scene. There is also the special case of the _**Undo Trigger**_ or the _**Reset-Scene Trigger**_ being activated while in the _**Initialization State**_; whereby the scene does not change, and no new loop is saved, but the beginning point of the base "pulse" loop is reset. That case is technically not an transition though, but a soft reset of the very same state, which breaks linearity temporarily.
 
 Upon transition out of the _**Initialization State**_, the ending point of the base "pulse" loop is set, and the newly recorded loop is saved.
 
@@ -80,13 +80,13 @@ In the _**Active State**_, the _**Arm Flag**_ acquires it's normal semantics, wh
 
 #### Transition Out:
 
-The only transition out of the _**Active State**_, is to the _**Initialization State**_; but unlike the other states, this can only occur automatically, upon a rollover, where the _**Scene-Change Flag**_ is set to an empty scene.
+The only transition out of the _**Active State**_, is to the _**Initialization State**_. This ordinarily occurs automatically, upon a rollover, where the _**Scene-Change Flag**_ is set to an empty scene. It can also occur, due to a destructive full scene reset, per the _**Reset-Scene Trigger**_, or due to repeated use of the _**Undo Trigger**_, such that the scene becomes empty.
 
 
 Scene Changes
 -------------
 
-Although it may be tempting to think of scene changes as state changes; they technically are not. Regardless of the active scene, the state of the program is either that of the _**Initialization State**_, where no loops are playing, and the base loop is recording; or that of the _**Active State**_, where some loops are playing. To be clear: loops may be muted or deleted; but some loops are always playing. Scene changes only determine which set of loops (or "scene") is playing, and which is paused.
+Although it may be tempting to think of scene changes as state changes; once the _**Initialization State**_ has completed for the scene (the pulse is set), scene changes do not change the state, ordinarily. Loops may be muted or deleted; but some loops are always playing, when the scene has a pulse. Scene changes only determine which set of loops (or "scene") is playing, and which are paused.
 
 A scene change can occur, only at the loop seam of the currently active scene, upon a rollover, where the _**Scene-Change Flag**_ (as selected by the _**Scene Cursor**_) is set to another scene.
 
